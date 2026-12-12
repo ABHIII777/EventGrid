@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Search, ShieldCheck, Ticket } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 const CATEGORIES = [
   { index: '01', name: 'Concerts', detail: 'Live music tours, symphonies, and arena performances.' },
@@ -33,6 +34,8 @@ const CAPABILITIES = [
 ];
 
 export default function LandingPage() {
+  const { user } = useAuth();
+
   return (
     <main className="bg-white text-black">
       {/* Hero Section */}
@@ -48,19 +51,31 @@ export default function LandingPage() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                to="/auth?mode=register"
-                className="swiss-button uppercase tracking-[0.06em]"
-              >
-                Get Started
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/auth?mode=login"
-                className="swiss-button swiss-button--outline uppercase tracking-[0.06em]"
-              >
-                Log In
-              </Link>
+              {user ? (
+                <Link
+                  to="/events"
+                  className="swiss-button uppercase tracking-[0.06em]"
+                >
+                  Browse Events
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    to="/auth?mode=register"
+                    className="swiss-button uppercase tracking-[0.06em]"
+                  >
+                    Get Started
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    to="/auth?mode=login"
+                    className="swiss-button swiss-button--outline uppercase tracking-[0.06em]"
+                  >
+                    Log In
+                  </Link>
+                </>
+              )}
             </div>
           </div>
 
