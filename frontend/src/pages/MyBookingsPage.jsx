@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Calendar, MapPin, Ticket, XCircle } from 'lucide-react';
+import { Calendar, MapPin } from 'lucide-react';
 import { api } from '../api/client';
 
 export default function MyBookingsPage() {
@@ -43,85 +43,94 @@ export default function MyBookingsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-          My Bookings
-        </h1>
-        <p className="mt-1 text-sm text-slate-500">
-          View your confirmed and cancelled ticket reservations.
-        </p>
-      </div>
+    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-8">
+      <section className="grid grid-cols-12 gap-8 border-b border-[#E5E7EB] pb-8">
+        <div className="col-span-12 md:col-span-8">
+          <p className="eyebrow mb-2">Account Ledger</p>
+          <h1 className="text-4xl font-bold leading-[1.1] tracking-[-0.02em] text-black sm:text-[3.75rem]">
+            My Bookings
+          </h1>
+        </div>
+        <div className="col-span-12 flex flex-col justify-end md:col-span-4">
+          <p className="lead">
+            Review confirmed and cancelled reservations. Cancel upcoming tickets before the event begins.
+          </p>
+        </div>
+      </section>
 
       {error && (
-        <div className="mb-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div
+          role="alert"
+          className="mt-6 border border-[#DC2626] bg-white px-4 py-3 text-sm font-medium text-[#DC2626]"
+        >
           {error}
         </div>
       )}
 
       {loading ? (
-        <div className="py-16 text-center text-sm text-slate-500">Loading your bookings...</div>
+        <div className="py-16 text-center text-sm text-[#4B5563]">
+          Loading your bookings...
+        </div>
       ) : bookings.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-16 text-center">
-          <Ticket className="mx-auto mb-3 h-8 w-8 text-slate-400" />
-          <p className="text-base font-medium text-slate-700">You have no bookings yet.</p>
-          <p className="mt-1 text-sm text-slate-500">
-            Explore upcoming events and reserve your first seat!
+        <div className="mt-8 border border-[#E5E7EB] bg-[#F5F5F5] py-16 text-center">
+          <p className="text-base font-semibold text-black">You have no bookings yet.</p>
+          <p className="mt-1 text-sm text-[#4B5563]">
+            Explore upcoming events and reserve your first seat.
           </p>
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="mt-8 divide-y divide-[#E5E7EB] border border-[#E5E7EB] bg-white">
           {bookings.map((booking) => {
             const eventStarted = new Date(booking.event.dateTime) <= new Date();
             const canCancel = booking.status === 'confirmed' && !eventStarted;
 
             return (
-              <div
+              <article
                 key={booking.id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-center"
               >
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-3">
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase ${
+                      className={`border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] ${
                         booking.status === 'confirmed'
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-slate-200 text-slate-700'
+                          ? 'border-black bg-black text-white'
+                          : 'border-[#E5E7EB] bg-[#F5F5F5] text-[#4B5563]'
                       }`}
                     >
                       {booking.status}
                     </span>
-                    <span className="font-mono text-xs text-slate-400">
+                    <span className="font-mono text-xs text-[#4B5563]">
                       {booking.event.eventCode}
                     </span>
                   </div>
 
-                  <h2 className="text-lg font-bold text-slate-900">
+                  <h2 className="text-xl font-bold text-black">
                     {booking.event.name}
                   </h2>
 
-                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
+                  <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-[#4B5563]">
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-4 w-4 text-slate-400" />
+                      <MapPin className="h-4 w-4 text-black" aria-hidden="true" />
                       {booking.event.venue}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="h-4 w-4 text-slate-400" />
+                      <Calendar className="h-4 w-4 text-black" aria-hidden="true" />
                       {new Date(booking.event.dateTime).toLocaleString()}
                     </span>
                   </div>
 
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[#4B5563]">
                     Booked on {new Date(booking.bookedAt).toLocaleString()}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between gap-6 border-t border-slate-100 pt-4 sm:border-t-0 sm:pt-0">
+                <div className="flex items-center justify-between gap-6 border-t border-[#E5E7EB] pt-4 sm:border-t-0 sm:pt-0">
                   <div className="text-left sm:text-right">
-                    <p className="text-sm font-medium text-slate-600">
+                    <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#4B5563]">
                       {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'}
                     </p>
-                    <p className="text-xl font-bold text-slate-900">
+                    <p className="text-2xl font-bold tabular-nums text-black">
                       ${Number(booking.totalPrice).toFixed(2)}
                     </p>
                   </div>
@@ -131,18 +140,17 @@ export default function MyBookingsPage() {
                       type="button"
                       disabled={cancellingId === booking.id}
                       onClick={() => handleCancel(booking.id)}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 disabled:opacity-60"
+                      className="swiss-button swiss-button--danger uppercase tracking-[0.06em]"
                     >
-                      <XCircle className="h-4 w-4" />
                       {cancellingId === booking.id ? 'Cancelling...' : 'Cancel'}
                     </button>
                   )}
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
       )}
-    </div>
+    </main>
   );
 }

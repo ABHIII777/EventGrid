@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Calendar, LogOut, ShieldCheck, Ticket } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {
@@ -9,49 +9,47 @@ export default function Navbar() {
   if (!user) return null;
 
   const navLinkClass = (path) =>
-    `inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
+    `swiss-focus border-b-2 px-1 py-2 text-xs font-semibold uppercase tracking-[0.08em] transition ${
       pathname === path
-        ? 'bg-indigo-50 text-indigo-700'
-        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+        ? 'border-[#DC2626] text-black'
+        : 'border-transparent text-[#4B5563] hover:text-black'
     }`;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-6">
-          <Link to="/" className="flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
-              <Ticket className="h-5 w-5" />
-            </span>
-            <span>EventGrid</span>
+    <header className="sticky top-0 z-30 border-b border-[#E5E7EB] bg-white">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-8">
+        <div className="flex items-center gap-8">
+          <Link
+            to="/"
+            className="swiss-focus flex items-center gap-2.5 text-lg font-bold tracking-tight text-black"
+          >
+            <span className="inline-block h-3 w-3 bg-[#DC2626]" aria-hidden="true" />
+            <span>EVENTGRID</span>
           </Link>
 
-          <nav className="hidden items-center gap-1 sm:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-6 sm:flex">
             <Link to="/" className={navLinkClass('/')}>
-              <Calendar className="h-4 w-4" />
               Events
             </Link>
             <Link to="/bookings" className={navLinkClass('/bookings')}>
-              <Ticket className="h-4 w-4" />
               My Bookings
             </Link>
             {user.role === 'admin' && (
               <Link to="/admin" className={navLinkClass('/admin')}>
-                <ShieldCheck className="h-4 w-4" />
                 Admin
               </Link>
             )}
           </nav>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="hidden items-center gap-2 text-right sm:flex">
-            <span className="text-sm font-medium text-slate-700">{user.name}</span>
+        <div className="flex items-center gap-4">
+          <div className="hidden items-center gap-2.5 sm:flex">
+            <span className="text-sm font-medium text-black">{user.name}</span>
             <span
-              className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide ${
+              className={`border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] ${
                 user.role === 'admin'
-                  ? 'bg-amber-100 text-amber-800'
-                  : 'bg-slate-100 text-slate-700'
+                  ? 'border-[#DC2626] bg-[#DC2626] text-white'
+                  : 'border-[#E5E7EB] bg-[#F5F5F5] text-black'
               }`}
             >
               {user.role}
@@ -59,17 +57,21 @@ export default function Navbar() {
           </div>
 
           <button
+            type="button"
             onClick={logout}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+            className="swiss-button swiss-button--outline px-3.5 py-2 text-xs uppercase tracking-[0.06em]"
           >
-            <LogOut className="h-4 w-4" />
+            <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Sign Out</span>
           </button>
         </div>
       </div>
 
-      {/* Mobile Nav */}
-      <nav className="flex items-center justify-around border-t border-slate-100 px-2 py-1.5 sm:hidden">
+      {/* Mobile Navigation */}
+      <nav
+        aria-label="Mobile"
+        className="flex items-center justify-around border-t border-[#E5E7EB] bg-[#F5F5F5] px-4 py-2 sm:hidden"
+      >
         <Link to="/" className={navLinkClass('/')}>
           Events
         </Link>
