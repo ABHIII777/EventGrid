@@ -42,7 +42,7 @@ export default function AuthPage() {
       } else {
         await register(form);
       }
-      navigate('/');
+      navigate('/events');
     } catch (err) {
       setError(err.message);
     } finally {

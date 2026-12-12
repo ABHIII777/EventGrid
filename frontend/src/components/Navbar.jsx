@@ -27,7 +27,7 @@ export default function Navbar() {
 
           {user && (
             <nav aria-label="Primary" className="hidden items-center gap-6 sm:flex">
-              <Link to="/" className={navLinkClass('/')}>
+              <Link to="/events" className={navLinkClass('/events')}>
                 Events
               </Link>
               <Link to="/bookings" className={navLinkClass('/bookings')}>
@@ -90,7 +90,7 @@ export default function Navbar() {
           aria-label="Mobile"
           className="flex items-center justify-around border-t border-[#E5E7EB] bg-[#F5F5F5] px-4 py-2 sm:hidden"
         >
-          <Link to="/" className={navLinkClass('/')}>
+          <Link to="/events" className={navLinkClass('/events')}>
             Events
           </Link>
           <Link to="/bookings" className={navLinkClass('/bookings')}>
