@@ -1,9 +1,25 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function AuthPage() {
-  const [mode, setMode] = useState('login');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialMode = searchParams.get('mode') === 'register' ? 'register' : 'login';
+  const [mode, setMode] = useState(initialMode);
+
+  useEffect(() => {
+    const paramMode = searchParams.get('mode');
+    if (paramMode === 'register' || paramMode === 'login') {
+      setMode(paramMode);
+      setError('');
+    }
+  }, [searchParams]);
+
+  const switchMode = (nextMode) => {
+    setMode(nextMode);
+    setError('');
+    setSearchParams({ mode: nextMode });
+  };
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -43,9 +59,8 @@ export default function AuthPage() {
   return (
     <main className="min-h-screen bg-white">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8">
-        <div className="mb-8 flex items-center gap-2.5 border-b border-[#E5E7EB] pb-4">
-          <span className="inline-block h-3 w-3 bg-[#DC2626]" aria-hidden="true" />
-          <span className="text-lg font-bold tracking-tight text-black">EVENTGRID</span>
+        <div className="mb-8 border-b border-[#E5E7EB] pb-4">
+          <p className="eyebrow">Account Access</p>
         </div>
 
         <div className="grid grid-cols-12 gap-8">
@@ -90,10 +105,7 @@ export default function AuthPage() {
               <div className="mb-6 grid grid-cols-2 border border-black bg-white">
                 <button
                   type="button"
-                  onClick={() => {
-                    setMode('login');
-                    setError('');
-                  }}
+                  onClick={() => switchMode('login')}
                   className={`swiss-focus py-2.5 text-xs font-semibold uppercase tracking-[0.08em] transition ${
                     mode === 'login'
                       ? 'bg-black text-white'
@@ -104,10 +116,7 @@ export default function AuthPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    setMode('register');
-                    setError('');
-                  }}
+                  onClick={() => switchMode('register')}
                   className={`swiss-focus py-2.5 text-xs font-semibold uppercase tracking-[0.08em] transition ${
                     mode === 'register'
                       ? 'bg-black text-white'

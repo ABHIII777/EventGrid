@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import AdminPage from './pages/AdminPage';
 import AuthPage from './pages/AuthPage';
 import EventsPage from './pages/EventsPage';
+import LandingPage from './pages/LandingPage';
 import MyBookingsPage from './pages/MyBookingsPage';
 
 function ProtectedRoute({ children, adminOnly = false }) {
@@ -26,11 +27,7 @@ function AppRoutes() {
         />
         <Route
           path="/"
-          element={
-            <ProtectedRoute>
-              <EventsPage />
-            </ProtectedRoute>
-          }
+          element={user ? <EventsPage /> : <LandingPage />}
         />
         <Route
           path="/bookings"
