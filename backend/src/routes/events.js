@@ -7,6 +7,7 @@ import {
   searchEvents,
   updateEvent,
 } from '../services/eventService.js';
+import { addSeatsToEvent, bookTickets } from '../services/bookingService.js';
 
 const router = Router();
 
@@ -52,6 +53,31 @@ router.delete('/:id', requireAdmin, async (req, res, next) => {
   try {
     const event = await deleteEvent(req.params.id);
     res.json({ message: 'Event deleted successfully', event });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post('/:id/book', async (req, res, next) => {
+  try {
+    const result = await bookTickets({
+      userId: req.user.id,
+      eventId: req.params.id,
+      tickets: req.body?.tickets,
+    });
+    res.status(201).json(result);
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post('/:id/add-seats', requireAdmin, async (req, res, next) => {
+  try {
+    const event = await addSeatsToEvent({
+      eventId: req.params.id,
+      seats: req.body?.seats,
+    });
+    res.json({ event });
   } catch (err) {
     next(err);
   }
