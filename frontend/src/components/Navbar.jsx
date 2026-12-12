@@ -33,6 +33,9 @@ export default function Navbar() {
               <Link to="/bookings" className={navLinkClass('/bookings')}>
                 My Bookings
               </Link>
+              <Link to="/profile" className={navLinkClass('/profile')}>
+                Profile
+              </Link>
               {user.role === 'admin' && (
                 <Link to="/admin" className={navLinkClass('/admin')}>
                   Admin
@@ -95,6 +98,9 @@ export default function Navbar() {
           </Link>
           <Link to="/bookings" className={navLinkClass('/bookings')}>
             My Bookings
+          </Link>
+          <Link to="/profile" className={navLinkClass('/profile')}>
+            Profile
           </Link>
           {user.role === 'admin' && (
             <Link to="/admin" className={navLinkClass('/admin')}>
