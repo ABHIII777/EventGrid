@@ -17,7 +17,7 @@ function AppRoutes() {
   const { user } = useAuth();
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-white text-black">
       <Navbar />
       <Routes>
         <Route
