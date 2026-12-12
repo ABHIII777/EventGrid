@@ -1,1 +1,132 @@
 @import "tailwindcss";
+
+:root {
+  --black: #000000;
+  --white: #FFFFFF;
+  --gray: #F5F5F5;
+  --red: #DC2626;
+  --text-muted: #4B5563;
+  --rule: #E5E7EB;
+}
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: "Helvetica Neue", Helvetica, Inter, Arial, sans-serif;
+}
+
+.swiss-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.swiss-grid > .swiss-main {
+  grid-column: span 8;
+}
+
+.swiss-grid > .swiss-aside {
+  grid-column: span 4;
+}
+
+.eyebrow {
+  color: var(--red);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lead {
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.swiss-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--black);
+  border-radius: 0;
+  background: var(--black);
+  color: var(--white);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.swiss-button--outline {
+  background: transparent;
+  color: var(--black);
+}
+
+.swiss-button--danger {
+  background: transparent;
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.swiss-button:hover:not(:disabled) {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+
+.swiss-button:disabled {
+  background: var(--gray);
+  border-color: var(--rule);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.swiss-button:focus-visible,
+.swiss-input:focus-visible,
+.swiss-focus:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.swiss-input {
+  width: 100%;
+  border: 1px solid var(--black);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--black);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+
+.swiss-input:focus {
+  border-color: var(--red);
+}
+
+@media (max-width: 768px) {
+  .swiss-grid {
+    padding: 1.75rem 1rem;
+    gap: 1.5rem;
+  }
+
+  .swiss-grid > .swiss-main,
+  .swiss-grid > .swiss-aside {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

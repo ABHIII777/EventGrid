@@ -1,13 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Calendar, MapPin, Search, SlidersHorizontal, Ticket, X } from 'lucide-react';
+import { Calendar, MapPin, Search, X } from 'lucide-react';
 import { api } from '../api/client';
-
-const CATEGORY_COLORS = {
-  concert: 'bg-purple-100 text-purple-800',
-  conference: 'bg-sky-100 text-sky-800',
-  sports: 'bg-emerald-100 text-emerald-800',
-  theatre: 'bg-rose-100 text-rose-800',
-};
 
 const INITIAL_FILTERS = {
   name: '',
@@ -91,55 +84,75 @@ export default function EventsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* Hero Banner */}
-      <div className="mb-8 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 p-6 text-white shadow-lg sm:p-8">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-          Upcoming Events
-        </h1>
-        <p className="mt-1.5 max-w-2xl text-sm text-indigo-100 sm:text-base">
-          Browse live concerts, conferences, sports matches, and theatre shows. Filter by venue, category, date, or budget and reserve your seats in seconds.
-        </p>
-      </div>
+    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-8">
+      {/* Asymmetric 12-Column Swiss Header */}
+      <section className="grid grid-cols-12 gap-8 border-b border-[#E5E7EB] pb-8">
+        <div className="col-span-12 md:col-span-8">
+          <p className="eyebrow mb-2">Schedule &amp; Reservations</p>
+          <h1 className="text-4xl font-bold leading-[1.1] tracking-[-0.02em] text-black sm:text-[3.75rem]">
+            Upcoming Events
+          </h1>
+        </div>
+        <div className="col-span-12 flex flex-col justify-end md:col-span-4">
+          <p className="lead">
+            Filter by venue, category, date range, or ticket price and reserve available seats.
+          </p>
+          <p className="mt-3 text-xs font-semibold uppercase tracking-[0.08em] text-black">
+            {loading ? 'Loading...' : `${events.length} Event(s) Listed`}
+          </p>
+        </div>
+      </section>
 
       {banner && (
-        <div className="mb-6 flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <div
+          role="status"
+          className="mt-6 flex items-center justify-between border border-black bg-[#F5F5F5] px-4 py-3 text-sm font-medium text-black"
+        >
           <span>{banner}</span>
-          <button onClick={() => setBanner('')} className="text-emerald-700 hover:text-emerald-900">
-            <X className="h-4 w-4" />
+          <button
+            type="button"
+            aria-label="Dismiss notification"
+            onClick={() => setBanner('')}
+            className="swiss-focus p-1 text-black hover:text-[#DC2626]"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       )}
 
-      {/* Search & Filter Bar */}
+      {/* Search & Filter Strip */}
       <form
         onSubmit={handleSearch}
-        className="mb-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+        className="mt-8 border border-[#E5E7EB] bg-[#F5F5F5] p-6"
       >
-        <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-800">
-          <SlidersHorizontal className="h-4 w-4 text-indigo-600" />
-          Search & Filter Events
+        <div className="mb-4 flex items-center justify-between border-b border-[#E5E7EB] pb-3">
+          <span className="text-xs font-semibold uppercase tracking-[0.08em] text-black">
+            Filter Directory
+          </span>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <input
             type="text"
+            aria-label="Event name"
             placeholder="Event name..."
             value={filters.name}
             onChange={(e) => setFilters({ ...filters, name: e.target.value })}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-600"
+            className="swiss-input"
           />
           <input
             type="text"
+            aria-label="Venue"
             placeholder="Venue..."
             value={filters.venue}
             onChange={(e) => setFilters({ ...filters, venue: e.target.value })}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-600"
+            className="swiss-input"
           />
           <select
+            aria-label="Category"
             value={filters.category}
             onChange={(e) => setFilters({ ...filters, category: e.target.value })}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-600"
+            className="swiss-input"
           >
             <option value="">All Categories</option>
             <option value="concert">Concert</option>
@@ -151,48 +164,50 @@ export default function EventsPage() {
             <input
               type="number"
               min="0"
+              aria-label="Minimum price"
               placeholder="Min $"
               value={filters.minPrice}
               onChange={(e) => setFilters({ ...filters, minPrice: e.target.value })}
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-600"
+              className="swiss-input"
             />
             <input
               type="number"
               min="0"
+              aria-label="Maximum price"
               placeholder="Max $"
               value={filters.maxPrice}
               onChange={(e) => setFilters({ ...filters, maxPrice: e.target.value })}
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-600"
+              className="swiss-input"
             />
           </div>
-          <div className="sm:col-span-2 lg:col-span-2 grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:col-span-2">
             <input
               type="date"
               aria-label="Start date"
               value={filters.startDate}
               onChange={(e) => setFilters({ ...filters, startDate: e.target.value })}
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-600"
+              className="swiss-input"
             />
             <input
               type="date"
               aria-label="End date"
               value={filters.endDate}
               onChange={(e) => setFilters({ ...filters, endDate: e.target.value })}
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-600"
+              className="swiss-input"
             />
           </div>
-          <div className="flex items-center gap-2 sm:col-span-2">
+          <div className="flex items-center gap-3 sm:col-span-2">
             <button
               type="submit"
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
+              className="swiss-button flex-1 uppercase tracking-[0.06em]"
             >
-              <Search className="h-4 w-4" />
+              <Search className="h-4 w-4" aria-hidden="true" />
               Search
             </button>
             <button
               type="button"
               onClick={handleReset}
-              className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+              className="swiss-button swiss-button--outline uppercase tracking-[0.06em]"
             >
               Reset
             </button>
@@ -201,68 +216,73 @@ export default function EventsPage() {
       </form>
 
       {error && (
-        <div className="mb-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div
+          role="alert"
+          className="mt-6 border border-[#DC2626] bg-white px-4 py-3 text-sm font-medium text-[#DC2626]"
+        >
           {error}
         </div>
       )}
 
+      {/* Events 12-Column Grid */}
       {loading ? (
-        <div className="py-16 text-center text-sm text-slate-500">Loading events...</div>
+        <div className="py-16 text-center text-sm text-[#4B5563]">Loading events...</div>
       ) : events.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-16 text-center">
-          <p className="text-base font-medium text-slate-700">No upcoming events match your criteria.</p>
-          <p className="mt-1 text-sm text-slate-500">Try clearing filters or check back later.</p>
+        <div className="mt-8 border border-[#E5E7EB] bg-[#F5F5F5] py-16 text-center">
+          <p className="text-base font-semibold text-black">
+            No upcoming events match your criteria.
+          </p>
+          <p className="mt-1 text-sm text-[#4B5563]">
+            Clear your filters or check back later.
+          </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {events.map((evt) => {
             const isPast = new Date(evt.dateTime) <= new Date();
             const isSoldOut = evt.seatsAvailable <= 0;
             const disabled = isPast || isSoldOut;
-            const badgeClass =
-              CATEGORY_COLORS[evt.category?.toLowerCase()] ||
-              'bg-slate-100 text-slate-700';
 
             return (
-              <div
+              <article
                 key={evt.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-md"
+                className="flex flex-col justify-between border border-[#E5E7EB] bg-white p-6"
               >
                 <div>
-                  <div className="mb-3 flex items-center justify-between gap-2">
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${badgeClass}`}
-                    >
-                      {evt.category}
+                  <div className="mb-4 flex items-center justify-between border-b border-[#E5E7EB] pb-3">
+                    <span className="eyebrow">{evt.category}</span>
+                    <span className="font-mono text-xs text-[#4B5563]">
+                      {evt.eventCode}
                     </span>
-                    <span className="font-mono text-xs text-slate-400">{evt.eventCode}</span>
                   </div>
 
-                  <h2 className="text-lg font-bold text-slate-900">{evt.name}</h2>
+                  <h2 className="text-xl font-bold leading-snug text-black">
+                    {evt.name}
+                  </h2>
 
-                  <div className="mt-3 space-y-1.5 text-sm text-slate-600">
+                  <div className="mt-4 space-y-2 text-sm text-[#4B5563]">
                     <p className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4 shrink-0 text-slate-400" />
+                      <MapPin className="h-4 w-4 shrink-0 text-black" aria-hidden="true" />
                       <span>{evt.venue}</span>
                     </p>
                     <p className="flex items-center gap-2">
-                      <Calendar className="h-4 w-4 shrink-0 text-slate-400" />
+                      <Calendar className="h-4 w-4 shrink-0 text-black" aria-hidden="true" />
                       <span>{new Date(evt.dateTime).toLocaleString()}</span>
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-6 border-t border-slate-100 pt-4">
+                <div className="mt-6 border-t border-[#E5E7EB] pt-4">
                   <div className="mb-4 flex items-baseline justify-between">
                     <div>
-                      <span className="text-2xl font-bold text-slate-900">
+                      <span className="text-2xl font-bold tabular-nums text-black">
                         ${Number(evt.ticketPrice).toFixed(2)}
                       </span>
-                      <span className="text-xs text-slate-500"> / ticket</span>
+                      <span className="text-xs text-[#4B5563]"> / ticket</span>
                     </div>
                     <span
-                      className={`text-xs font-semibold ${
-                        isSoldOut ? 'text-rose-600' : 'text-emerald-600'
+                      className={`text-xs font-semibold uppercase tracking-[0.04em] ${
+                        isSoldOut ? 'text-[#DC2626]' : 'text-black'
                       }`}
                     >
                       {isSoldOut ? 'Sold Out' : `${evt.seatsAvailable} seats left`}
@@ -273,13 +293,12 @@ export default function EventsPage() {
                     type="button"
                     disabled={disabled}
                     onClick={() => openBookingModal(evt)}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+                    className="swiss-button w-full uppercase tracking-[0.06em]"
                   >
-                    <Ticket className="h-4 w-4" />
                     {isPast ? 'Event Started' : isSoldOut ? 'Sold Out' : 'Book'}
                   </button>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
@@ -287,46 +306,62 @@ export default function EventsPage() {
 
       {/* Booking Modal */}
       {selectedEvent && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
-            <div className="mb-4 flex items-start justify-between">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="booking-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+        >
+          <div className="w-full max-w-md border border-black bg-white p-6">
+            <div className="mb-5 flex items-start justify-between border-b border-[#E5E7EB] pb-4">
               <div>
-                <h3 className="text-lg font-bold text-slate-900">Book Tickets</h3>
-                <p className="text-sm text-slate-500">{selectedEvent.name}</p>
+                <p className="eyebrow mb-1">Reservation</p>
+                <h3 id="booking-modal-title" className="text-xl font-bold text-black">
+                  {selectedEvent.name}
+                </h3>
               </div>
               <button
+                type="button"
+                aria-label="Close booking dialog"
                 onClick={() => setSelectedEvent(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                className="swiss-focus p-1 text-black hover:text-[#DC2626]"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             {bookingError && (
-              <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+              <div
+                role="alert"
+                className="mb-4 border border-[#DC2626] bg-[#F5F5F5] px-3 py-2 text-sm font-medium text-[#DC2626]"
+              >
                 {bookingError}
               </div>
             )}
 
-            <form onSubmit={handleConfirmBooking} className="space-y-4">
+            <form onSubmit={handleConfirmBooking} className="space-y-5">
               <div>
-                <label className="mb-1 block text-sm font-medium text-slate-700">
+                <label
+                  htmlFor="ticket-count"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-black"
+                >
                   Number of Tickets (Max {selectedEvent.seatsAvailable})
                 </label>
                 <input
+                  id="ticket-count"
                   type="number"
                   min={1}
                   max={selectedEvent.seatsAvailable}
                   required
                   value={ticketCount}
                   onChange={(e) => setTicketCount(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-600"
+                  className="swiss-input"
                 />
               </div>
 
-              <div className="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3 text-sm">
-                <span className="text-slate-600">Total Price</span>
-                <span className="text-lg font-bold text-slate-900">
+              <div className="flex items-center justify-between border border-[#E5E7EB] bg-[#F5F5F5] px-4 py-3 text-sm">
+                <span className="font-medium text-[#4B5563]">Total Price</span>
+                <span className="text-lg font-bold tabular-nums text-black">
                   ${(Number(selectedEvent.ticketPrice) * Number(ticketCount || 0)).toFixed(2)}
                 </span>
               </div>
@@ -335,22 +370,22 @@ export default function EventsPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedEvent(null)}
-                  className="flex-1 rounded-xl border border-slate-300 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                  className="swiss-button swiss-button--outline flex-1 uppercase tracking-[0.06em]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={bookingLoading}
-                  className="flex-1 rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+                  className="swiss-button flex-1 uppercase tracking-[0.06em]"
                 >
-                  {bookingLoading ? 'Booking...' : 'Confirm Booking'}
+                  {bookingLoading ? 'Booking...' : 'Confirm'}
                 </button>
               </div>
             </form>
           </div>
         </div>
       )}
-    </div>
+    </main>
   );
 }
