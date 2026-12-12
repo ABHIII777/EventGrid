@@ -6,8 +6,6 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const { pathname } = useLocation();
 
-  if (!user) return null;
-
   const navLinkClass = (path) =>
     `swiss-focus border-b-2 px-1 py-2 text-xs font-semibold uppercase tracking-[0.08em] transition ${
       pathname === path
@@ -27,63 +25,84 @@ export default function Navbar() {
             <span>EVENTGRID</span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-6 sm:flex">
-            <Link to="/" className={navLinkClass('/')}>
-              Events
-            </Link>
-            <Link to="/bookings" className={navLinkClass('/bookings')}>
-              My Bookings
-            </Link>
-            {user.role === 'admin' && (
-              <Link to="/admin" className={navLinkClass('/admin')}>
-                Admin
+          {user && (
+            <nav aria-label="Primary" className="hidden items-center gap-6 sm:flex">
+              <Link to="/" className={navLinkClass('/')}>
+                Events
               </Link>
-            )}
-          </nav>
+              <Link to="/bookings" className={navLinkClass('/bookings')}>
+                My Bookings
+              </Link>
+              {user.role === 'admin' && (
+                <Link to="/admin" className={navLinkClass('/admin')}>
+                  Admin
+                </Link>
+              )}
+            </nav>
+          )}
         </div>
 
-        <div className="flex items-center gap-4">
-          <div className="hidden items-center gap-2.5 sm:flex">
-            <span className="text-sm font-medium text-black">{user.name}</span>
-            <span
-              className={`border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] ${
-                user.role === 'admin'
-                  ? 'border-[#DC2626] bg-[#DC2626] text-white'
-                  : 'border-[#E5E7EB] bg-[#F5F5F5] text-black'
-              }`}
+        {user ? (
+          <div className="flex items-center gap-4">
+            <div className="hidden items-center gap-2.5 sm:flex">
+              <span className="text-sm font-medium text-black">{user.name}</span>
+              <span
+                className={`border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] ${
+                  user.role === 'admin'
+                    ? 'border-[#DC2626] bg-[#DC2626] text-white'
+                    : 'border-[#E5E7EB] bg-[#F5F5F5] text-black'
+                }`}
+              >
+                {user.role}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={logout}
+              className="swiss-button swiss-button--outline px-3.5 py-2 text-xs uppercase tracking-[0.06em]"
             >
-              {user.role}
-            </span>
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Sign Out</span>
+            </button>
           </div>
-
-          <button
-            type="button"
-            onClick={logout}
-            className="swiss-button swiss-button--outline px-3.5 py-2 text-xs uppercase tracking-[0.06em]"
-          >
-            <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">Sign Out</span>
-          </button>
-        </div>
+        ) : (
+          <div className="flex items-center gap-3">
+            <Link
+              to="/auth?mode=login"
+              className="swiss-button swiss-button--outline px-4 py-2 text-xs uppercase tracking-[0.06em]"
+            >
+              Log In
+            </Link>
+            <Link
+              to="/auth?mode=register"
+              className="swiss-button px-4 py-2 text-xs uppercase tracking-[0.06em]"
+            >
+              Sign Up
+            </Link>
+          </div>
+        )}
       </div>
 
-      {/* Mobile Navigation */}
-      <nav
-        aria-label="Mobile"
-        className="flex items-center justify-around border-t border-[#E5E7EB] bg-[#F5F5F5] px-4 py-2 sm:hidden"
-      >
-        <Link to="/" className={navLinkClass('/')}>
-          Events
-        </Link>
-        <Link to="/bookings" className={navLinkClass('/bookings')}>
-          My Bookings
-        </Link>
-        {user.role === 'admin' && (
-          <Link to="/admin" className={navLinkClass('/admin')}>
-            Admin
+      {/* Mobile Navigation (Authenticated) */}
+      {user && (
+        <nav
+          aria-label="Mobile"
+          className="flex items-center justify-around border-t border-[#E5E7EB] bg-[#F5F5F5] px-4 py-2 sm:hidden"
+        >
+          <Link to="/" className={navLinkClass('/')}>
+            Events
           </Link>
-        )}
-      </nav>
+          <Link to="/bookings" className={navLinkClass('/bookings')}>
+            My Bookings
+          </Link>
+          {user.role === 'admin' && (
+            <Link to="/admin" className={navLinkClass('/admin')}>
+              Admin
+            </Link>
+          )}
+        </nav>
+      )}
     </header>
   );
 }
