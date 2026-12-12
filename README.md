@@ -40,7 +40,7 @@ cp .env.example .env
 npm install
 npm run db:push
 npm run db:seed   # Optional: seeds demo admin/user accounts and sample events
-npm run dev       # Starts Express API on http://localhost:5000
+npm run dev       # Starts Express API on http://localhost:5001
 ```
 
 Demo accounts created by `npm run db:seed`:
@@ -51,7 +51,7 @@ Demo accounts created by `npm run db:seed`:
 ```bash
 cd frontend
 npm install
-npm run dev       # Starts Vite dev server on http://localhost:5173 (proxies /api -> :5000)
+npm run dev       # Starts Vite dev server on http://localhost:5173 (proxies /api -> :5001)
 ```
 
 ### 4. Running Tests
