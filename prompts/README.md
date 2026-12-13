@@ -1,4 +1,4 @@
-# EventGrid — AI Prompt Log
+# Opencode (DeepSeek) — AI Prompt Log
 
 Prompts used with the coding assistant for the **branch-by-branch merge workflow** and the **follow-up work through Dockerization**. Later interview-prep discussion is intentionally left out.
 
@@ -47,8 +47,7 @@ Meaning: apply both the 12-column grid restructure and the visible field labels.
 
 **Prompt:**
 
-> [![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/abhiii777/eventgrid?utm_source=readme&utm_medium=badge)
->
+> [![Architecture diagram] (https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/abhiii777/eventgrid?utm_source=readme&utm_medium=badge)
 > Get this in our readme file real quick
 
 **What it produced:** the linked GitDiagram badge under the README title (`docs/readme-architecture-badge`).
