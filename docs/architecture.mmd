@@ -1,0 +1,90 @@
+flowchart TD
+
+subgraph group_frontend_ui["React Frontend"]
+  node_app_router["SPA Router<br/>[App.jsx]"]
+  node_navbar["Navbar<br/>[Navbar.jsx]"]
+  node_landing_page["Landing Page<br/>[LandingPage.jsx]"]
+  node_auth_page["Auth Page<br/>[AuthPage.jsx]"]
+  node_events_page["Events Page<br/>[EventsPage.jsx]"]
+  node_my_bookings_page["My Bookings Page<br/>[MyBookingsPage.jsx]"]
+  node_admin_page["Admin Page<br/>[AdminPage.jsx]"]
+  node_profile_page["Profile Page<br/>[ProfilePage.jsx]"]
+  node_auth_context["Auth Context<br/>[AuthContext.jsx]"]
+  node_api_client["API Client<br/>[client.js]"]
+end
+
+subgraph group_backend_api["Express API"]
+  node_express_app["Express App<br/>[app.js]"]
+  node_auth_routes["Auth Routes<br/>[auth.js]"]
+  node_events_routes["Event Routes<br/>[events.js]"]
+  node_bookings_routes["Booking Routes<br/>[bookings.js]"]
+  node_auth_middleware["JWT RBAC Middleware<br/>[auth.js]"]
+end
+
+subgraph group_backend_services["Domain Services"]
+  node_auth_service["Auth Service<br/>[authService.js]"]
+  node_event_service["Event Service<br/>[eventService.js]"]
+  node_booking_service["Booking Service<br/>[bookingService.js]"]
+end
+
+subgraph group_data_layer["Data Layer"]
+  node_db_access["Drizzle DB Access<br/>[index.js]"]
+  node_db_schema[("Database Schema<br/>[schema.js]")]
+  node_postgres_db[("PostgreSQL Database")]
+end
+
+node_attendee(("Attendee User"))
+node_admin_user(("Admin User"))
+
+node_attendee -->|"registers / logs in"| node_auth_page
+node_attendee -->|"browses / books"| node_events_page
+node_attendee -->|"views / cancels"| node_my_bookings_page
+node_admin_user -->|"manages events"| node_admin_page
+node_app_router -->|"renders"| node_navbar
+node_app_router -->|"routes to"| node_landing_page
+node_app_router -->|"routes to"| node_auth_page
+node_app_router -->|"routes to"| node_events_page
+node_app_router -->|"routes to"| node_my_bookings_page
+node_app_router -->|"routes to"| node_profile_page
+node_app_router -->|"routes to"| node_admin_page
+node_navbar -->|"uses auth"| node_auth_context
+node_landing_page -->|"uses auth"| node_auth_context
+node_auth_page -->|"calls login/register"| node_auth_context
+node_profile_page -->|"uses auth"| node_auth_context
+node_auth_context -->|"calls auth API"| node_api_client
+node_events_page -->|"calls events API"| node_api_client
+node_admin_page -->|"calls events API"| node_api_client
+node_my_bookings_page -->|"calls bookings API"| node_api_client
+node_profile_page -->|"calls API"| node_api_client
+node_api_client -->|"HTTP /api/auth"| node_auth_routes
+node_api_client -->|"HTTP /api/events"| node_events_routes
+node_api_client -->|"HTTP /api/bookings"| node_bookings_routes
+node_express_app -->|"mounts"| node_auth_routes
+node_express_app -->|"mounts"| node_events_routes
+node_express_app -->|"mounts"| node_bookings_routes
+node_auth_routes -->|"delegates to"| node_auth_service
+node_events_routes -->|"delegates to"| node_event_service
+node_events_routes -->|"delegates booking to"| node_booking_service
+node_bookings_routes -->|"delegates to"| node_booking_service
+node_events_routes -->|"guarded by"| node_auth_middleware
+node_bookings_routes -->|"guarded by"| node_auth_middleware
+node_auth_service -->|"gets JWT secret"| node_auth_middleware
+node_auth_service -->|"queries users via"| node_db_access
+node_event_service -->|"queries events via"| node_db_access
+node_booking_service -->|"transacts bookings via"| node_db_access
+node_auth_service -->|"uses users table"| node_db_schema
+node_event_service -->|"uses events table"| node_db_schema
+node_booking_service -->|"uses bookings/events"| node_db_schema
+node_db_access -->|"connects via pool"| node_postgres_db
+
+classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+class node_app_router,node_navbar,node_landing_page,node_auth_page,node_events_page,node_my_bookings_page,node_admin_page,node_profile_page,node_auth_context,node_api_client,node_attendee,node_admin_user toneBlue
+class node_express_app,node_auth_routes,node_events_routes,node_bookings_routes,node_auth_middleware toneAmber
+class node_auth_service,node_event_service,node_booking_service toneMint
+class node_db_access,node_db_schema,node_postgres_db toneRose

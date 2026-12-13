@@ -19,6 +19,12 @@ EventGrid is a full-stack Event Ticket Booking System built with **React (Vite +
 - **Database:** PostgreSQL 18 (Docker) + Drizzle ORM (`drizzle-orm`, `drizzle-kit`, `pg`)
 - **Testing:** Vitest + Supertest + `@vitest/coverage-v8`
 
+## Architecture
+
+[![EventGrid architecture diagram](docs/architecture.png)](docs/architecture.png)
+
+Interactive version: [gitdiagram.com/abhiii777/eventgrid](https://gitdiagram.com/abhiii777/eventgrid). Diagram source: [`docs/architecture.mmd`](docs/architecture.mmd).
+
 ---
 
 ## Local Setup & Running
