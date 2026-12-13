@@ -14,7 +14,7 @@ EventGrid is a full-stack Event Ticket Booking System built with **React (Vite +
 
 - **Frontend:** React, Vite, Tailwind CSS, React Router, Lucide Icons
 - **Backend:** Node.js, Express.js, JSON Web Tokens (`jsonwebtoken`), `bcryptjs`
-- **Database:** PostgreSQL + Drizzle ORM (`drizzle-orm`, `drizzle-kit`, `pg`)
+- **Database:** PostgreSQL 18 (Docker) + Drizzle ORM (`drizzle-orm`, `drizzle-kit`, `pg`)
 - **Testing:** Vitest + Supertest + `@vitest/coverage-v8`
 
 ---
@@ -23,24 +23,40 @@ EventGrid is a full-stack Event Ticket Booking System built with **React (Vite +
 
 ### Prerequisites
 - Node.js (v20+ recommended)
-- PostgreSQL running locally (e.g., `127.0.0.1:5432`)
+- Docker Desktop (or Docker Engine with Docker Compose)
 
-### 1. Database Setup
-Create the development and test databases in PostgreSQL:
+### 1. Database Setup (Docker)
+PostgreSQL runs in a container and is exposed on host port `5433` so it does not collide with a local Postgres on `5432`:
 ```bash
-psql -h 127.0.0.1 -d postgres -c "CREATE DATABASE eventgrid;"
-psql -h 127.0.0.1 -d postgres -c "CREATE DATABASE eventgrid_test;"
+docker compose up -d db
 ```
+
+On first start the container creates two databases:
+- `eventgrid` — application data
+- `eventgrid_test` — isolated database for the Vitest suite
+
+Data is stored in the named volume `eventgrid-pgdata`. To wipe the database and start fresh:
+```bash
+docker compose down -v
+```
+
+Useful container commands:
+```bash
+docker compose ps          # Container status
+docker compose logs -f db  # Follow Postgres logs
+```
+
+To use a different host port, set `POSTGRES_PORT` for Compose and update `DATABASE_URL` / `TEST_DATABASE_URL` in `backend/.env` to match.
 
 ### 2. Backend Setup
 ```bash
 cd backend
 cp .env.example .env
-# Update DATABASE_URL, TEST_DATABASE_URL, and JWT_SECRET in .env if needed
+# The defaults match docker-compose.yml (postgres/postgres @ 127.0.0.1:5433)
 npm install
-npm run db:push
-npm run db:seed   # Optional: seeds demo admin/user accounts and sample events
-npm run dev       # Starts Express API on http://localhost:5001
+npm run db:migrate   # Apply Drizzle migrations
+npm run db:seed      # Optional: seeds demo admin/user accounts and sample events
+npm run dev          # Starts Express API on http://localhost:5001
 ```
 
 Demo accounts created by `npm run db:seed`:
