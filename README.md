@@ -1,3 +1,4 @@
+
 # EventGrid — Event Ticket Booking System
 
 [![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/abhiii777/eventgrid?utm_source=readme&utm_medium=badge)
@@ -106,20 +107,20 @@ Test Files  3 passed (3)
   Duration  8.71s
 ```
 
-| Suite | Tests | Result | Focus |
-| --- | --- | --- | --- |
-| `tests/auth.test.js` | 7 | 7/7 passed | Registration, duplicate email, input validation, login |
-| `tests/events.test.js` | 8 | 8/8 passed | Admin CRUD, unique event codes, upcoming listing, multi-criteria search |
-| `tests/bookings.test.js` | 9 | 9/9 passed | Booking, seat additions, past-event guard, booking history, cancellation |
+| Suite                      | Tests | Result     | Focus                                                                    |
+| -------------------------- | ----- | ---------- | ------------------------------------------------------------------------ |
+| `tests/auth.test.js`     | 7     | 7/7 passed | Registration, duplicate email, input validation, login                   |
+| `tests/events.test.js`   | 8     | 8/8 passed | Admin CRUD, unique event codes, upcoming listing, multi-criteria search  |
+| `tests/bookings.test.js` | 9     | 9/9 passed | Booking, seat additions, past-event guard, booking history, cancellation |
 
 **Coverage by layer** (`@vitest/coverage-v8`):
 
-| Layer | Statements / Lines |
-| --- | --- |
-| Services | 94.14% |
-| Routes | 94.78% |
-| Middleware | 93.54% |
-| Overall (incl. config, seed, CLI) | 82.16% |
+| Layer                             | Statements / Lines |
+| --------------------------------- | ------------------ |
+| Services                          | 94.14%             |
+| Routes                            | 94.78%             |
+| Middleware                        | 93.54%             |
+| Overall (incl. config, seed, CLI) | 82.16%             |
 
 Full details are in [`TEST_REPORT.md`](TEST_REPORT.md). Run the suite yourself with
 `cd backend && npm test` (or `npm run test:coverage`).
