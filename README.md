@@ -1,5 +1,7 @@
 # EventGrid — Event Ticket Booking System
 
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/abhiii777/eventgrid?utm_source=readme&utm_medium=badge)
+
 EventGrid is a full-stack Event Ticket Booking System built with **React (Vite + Tailwind CSS)**, **Express.js**, and **PostgreSQL + Drizzle ORM**, following **Test-Driven Development (Red-Green-Refactor)** practices.
 
 ## Features
