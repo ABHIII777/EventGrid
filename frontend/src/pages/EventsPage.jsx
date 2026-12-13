@@ -125,93 +125,150 @@ export default function EventsPage() {
         onSubmit={handleSearch}
         className="mt-8 border border-[#E5E7EB] bg-[#F5F5F5] p-6"
       >
-        <div className="mb-4 flex items-center justify-between border-b border-[#E5E7EB] pb-3">
+        <div className="mb-4 border-b border-[#E5E7EB] pb-3">
           <span className="text-xs font-semibold uppercase tracking-[0.08em] text-black">
             Filter Directory
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <input
-            type="text"
-            aria-label="Event name"
-            placeholder="Event name..."
-            value={filters.name}
-            onChange={(e) => setFilters({ ...filters, name: e.target.value })}
-            className="swiss-input"
-          />
-          <input
-            type="text"
-            aria-label="Venue"
-            placeholder="Venue..."
-            value={filters.venue}
-            onChange={(e) => setFilters({ ...filters, venue: e.target.value })}
-            className="swiss-input"
-          />
-          <select
-            aria-label="Category"
-            value={filters.category}
-            onChange={(e) => setFilters({ ...filters, category: e.target.value })}
-            className="swiss-input"
-          >
-            <option value="">All Categories</option>
-            <option value="concert">Concert</option>
-            <option value="conference">Conference</option>
-            <option value="sports">Sports</option>
-            <option value="theatre">Theatre</option>
-          </select>
-          <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="sm:col-span-1 lg:col-span-4">
+            <label
+              htmlFor="filter-name"
+              className="mb-1 block text-xs font-semibold uppercase tracking-[0.06em] text-black"
+            >
+              Event Name
+            </label>
             <input
+              id="filter-name"
+              type="text"
+              placeholder="Event name..."
+              value={filters.name}
+              onChange={(e) => setFilters({ ...filters, name: e.target.value })}
+              className="swiss-input"
+            />
+          </div>
+
+          <div className="sm:col-span-1 lg:col-span-4">
+            <label
+              htmlFor="filter-venue"
+              className="mb-1 block text-xs font-semibold uppercase tracking-[0.06em] text-black"
+            >
+              Venue
+            </label>
+            <input
+              id="filter-venue"
+              type="text"
+              placeholder="Venue..."
+              value={filters.venue}
+              onChange={(e) => setFilters({ ...filters, venue: e.target.value })}
+              className="swiss-input"
+            />
+          </div>
+
+          <div className="sm:col-span-2 lg:col-span-4">
+            <label
+              htmlFor="filter-category"
+              className="mb-1 block text-xs font-semibold uppercase tracking-[0.06em] text-black"
+            >
+              Category
+            </label>
+            <select
+              id="filter-category"
+              value={filters.category}
+              onChange={(e) => setFilters({ ...filters, category: e.target.value })}
+              className="swiss-input"
+            >
+              <option value="">All Categories</option>
+              <option value="concert">Concert</option>
+              <option value="conference">Conference</option>
+              <option value="sports">Sports</option>
+              <option value="theatre">Theatre</option>
+            </select>
+          </div>
+
+          <div className="sm:col-span-1 lg:col-span-3">
+            <label
+              htmlFor="filter-min-price"
+              className="mb-1 block text-xs font-semibold uppercase tracking-[0.06em] text-black"
+            >
+              Min Price ($)
+            </label>
+            <input
+              id="filter-min-price"
               type="number"
               min="0"
-              aria-label="Minimum price"
-              placeholder="Min $"
+              placeholder="0"
               value={filters.minPrice}
               onChange={(e) => setFilters({ ...filters, minPrice: e.target.value })}
               className="swiss-input"
             />
+          </div>
+
+          <div className="sm:col-span-1 lg:col-span-3">
+            <label
+              htmlFor="filter-max-price"
+              className="mb-1 block text-xs font-semibold uppercase tracking-[0.06em] text-black"
+            >
+              Max Price ($)
+            </label>
             <input
+              id="filter-max-price"
               type="number"
               min="0"
-              aria-label="Maximum price"
-              placeholder="Max $"
+              placeholder="0"
               value={filters.maxPrice}
               onChange={(e) => setFilters({ ...filters, maxPrice: e.target.value })}
               className="swiss-input"
             />
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:col-span-2">
+
+          <div className="sm:col-span-1 lg:col-span-3">
+            <label
+              htmlFor="filter-start-date"
+              className="mb-1 block text-xs font-semibold uppercase tracking-[0.06em] text-black"
+            >
+              Start Date
+            </label>
             <input
+              id="filter-start-date"
               type="date"
-              aria-label="Start date"
               value={filters.startDate}
               onChange={(e) => setFilters({ ...filters, startDate: e.target.value })}
               className="swiss-input"
             />
+          </div>
+
+          <div className="sm:col-span-1 lg:col-span-3">
+            <label
+              htmlFor="filter-end-date"
+              className="mb-1 block text-xs font-semibold uppercase tracking-[0.06em] text-black"
+            >
+              End Date
+            </label>
             <input
+              id="filter-end-date"
               type="date"
-              aria-label="End date"
               value={filters.endDate}
               onChange={(e) => setFilters({ ...filters, endDate: e.target.value })}
               className="swiss-input"
             />
           </div>
-          <div className="flex items-center gap-3 sm:col-span-2">
-            <button
-              type="submit"
-              className="swiss-button flex-1 uppercase tracking-[0.06em]"
-            >
-              <Search className="h-4 w-4" aria-hidden="true" />
-              Search
-            </button>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="swiss-button swiss-button--outline uppercase tracking-[0.06em]"
-            >
-              Reset
-            </button>
-          </div>
+
+          <button
+            type="submit"
+            className="swiss-button uppercase tracking-[0.06em] sm:col-span-1 lg:col-span-9"
+          >
+            <Search className="h-4 w-4" aria-hidden="true" />
+            Search
+          </button>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="swiss-button swiss-button--outline uppercase tracking-[0.06em] sm:col-span-1 lg:col-span-3"
+          >
+            Reset
+          </button>
         </div>
       </form>
 
