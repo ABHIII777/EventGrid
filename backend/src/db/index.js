@@ -13,12 +13,12 @@ export function getDatabaseUrl() {
   if (process.env.NODE_ENV === 'test') {
     return (
       process.env.TEST_DATABASE_URL ||
-      'postgresql://abhipatel@127.0.0.1:5432/eventgrid_test'
+      'postgresql://postgres:postgres@127.0.0.1:5433/eventgrid_test'
     );
   }
   return (
     process.env.DATABASE_URL ||
-    'postgresql://abhipatel@127.0.0.1:5432/eventgrid'
+    'postgresql://postgres:postgres@127.0.0.1:5433/eventgrid'
   );
 }
 
